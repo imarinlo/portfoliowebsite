@@ -628,13 +628,13 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
 .cc-hero { position: relative; background: var(--cc-blue); color: #fff; padding: 64px 0 0; }
 .cc-hero::after { content: ""; position: absolute; left: -10%; right: -10%; bottom: -1px; height: 90px; background: var(--cc-cream);
   border-radius: 50% 50% 0 0 / 100% 100% 0 0; }
-.cc-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 56px; align-items: end; }
-.cc-hero__text { padding-bottom: 120px; }
+.cc-hero__in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding-bottom: 130px; }
+.cc-hero__text { padding-bottom: 0; }
 .cc-eyebrow { font: 600 13px/18px var(--cc-head); letter-spacing: .12em; text-transform: uppercase; color: #fff; margin-bottom: 16px !important; }
 .cc-hero h1 { color: #fff; font-weight: 500; font-size: 56px; line-height: 62px; letter-spacing: -1px; margin-bottom: 22px; }
 .cc-hero__sub { font-size: 20px; line-height: 32px; color: #e9f0f3; max-width: 540px; }
 .cc-hero__img { margin: 0; }
-.cc-hero__img img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; box-shadow: 0 18px 40px rgba(18, 40, 52, .25); }
+.cc-hero__img img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: left center; box-shadow: 0 18px 40px rgba(18, 40, 52, .25); }
 
 /* sub-navigation bar */
 .cc-subnav { background: var(--cc-cream); border-bottom: 1px solid var(--cc-line); }
@@ -847,7 +847,8 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
   .cc-hero { padding-top: 40px; }
   .cc-hero::after { height: 50px; }
   .cc-hero__in { grid-template-columns: 1fr; gap: 0; }
-  .cc-hero__text { padding-bottom: 32px; }
+  .cc-hero__in { padding-bottom: 72px; }
+  .cc-hero__text { padding-bottom: 28px; }
   .cc-hero h1 { font-size: 36px; line-height: 42px; }
   .cc-hero__sub { font-size: 17px; line-height: 28px; }
   .cc-section { padding-top: 64px; }
@@ -1303,7 +1304,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         </div>
       </section>
       <figure class="pf-cs__media">
-        <div class="pf-cs__media-frame"><img loading="lazy" decoding="async" src="img/huntington-header.jpg" width="1032" height="631" alt="The Huntington's entrance wall, lined with exhibition posters for the Desert Garden, the Children's Garden, Betye Saar, the Rose Garden and Highlights from the Library"></div>
+        <div class="pf-cs__media-frame"><img src="img/huntington-header.jpg" width="1032" height="631" alt="The Huntington's entrance wall, lined with exhibition posters for the Desert Garden, the Children's Garden, Betye Saar, the Rose Garden and Highlights from the Library"></div>
         <figcaption>The Huntington Library, Art Museum, and Botanical Gardens</figcaption>
       </figure>
       <div class="pf-panel pf-dd pf-dd--a">
@@ -1487,7 +1488,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         </div>
       </section>
       <figure class="pf-cs__media">
-        <div class="pf-cs__media-frame"><img loading="lazy" decoding="async" src="img/nypl-header.jpg" width="1040" height="694" alt="The front of the New York Public Library's Stephen A. Schwarzman Building on Fifth Avenue, with its marble columns, wide stone steps and red banners reading The Library is here for you and Get a Library Card"></div>
+        <div class="pf-cs__media-frame"><img src="img/nypl-header.jpg" width="1040" height="694" alt="The front of the New York Public Library's Stephen A. Schwarzman Building on Fifth Avenue, with its marble columns, wide stone steps and red banners reading The Library is here for you and Get a Library Card"></div>
         <figcaption>The New York Public Library's Stephen A. Schwarzman Building</figcaption>
       </figure>
       <div class="pf-panel pf-dd pf-dd--a">
@@ -1596,7 +1597,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <p class="cc-hero__sub">A digital accessibility investigation and redesign of the Amon Carter Museum’s pre-visit experience</p>
           </div>
           <figure class="cc-hero__img">
-            <img loading="lazy" decoding="async" src="img/amon-header.jpg" width="900" height="600" alt="The Amon Carter Museum of American Art in Fort Worth, a pale stone building with tall arched windows behind a black sign with the museum's name">
+            <img src="img/amon-header.jpg" width="900" height="600" alt="The Amon Carter Museum of American Art in Fort Worth, a pale stone building with tall arched windows behind a black sign with the museum's name">
           </figure>
         </div>
       </header>
