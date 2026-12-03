@@ -1,6 +1,13 @@
 # Minnie Marin Lopez — Portfolio
 
-Personal UI/UX design portfolio. A single static page (`index.html`), no build step.
+Personal UX/UI design portfolio: one static page (`index.html`) plus an `img` folder
+with the photos and project screenshots.
 
-To edit: open `index.html` in any code editor. Look for the comments marked
-"Replace", "Edit" and "Swap" to fill in projects, your bio, email and links.
+## Updating the site on GitHub
+
+Upload **both** of these to the repository's main folder, replacing the old ones:
+
+- `index.html`
+- the `img` folder (keep the folder name `img`)
+
+If `img` is missing, the page still works but the photos and screenshots won't show.
