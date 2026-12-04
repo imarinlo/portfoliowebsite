@@ -1064,6 +1064,28 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
   .cc-scope__x { display: none !important; }
 }
 
+/* visit-planning journey on a white section */
+.cc-white .cc-lane li { background: var(--cc-cream); color: var(--cc-ink); border-left-color: var(--cc-blue); }
+.cc-white .cc-lane li:not(:last-child)::after { color: var(--cc-ink-2); }
+.cc-white .cc-lane--without .cc-lane__end { background: rgba(206, 66, 116, .12); border-left-color: var(--cc-pink); }
+.cc-white .cc-lane--with .cc-lane__end { background: rgba(240, 171, 0, .22); color: var(--cc-ink); border-left-color: var(--cc-mustard); }
+.cc-white .cc-lane__name { color: var(--cc-ink); }
+@media (min-width: 721px) {
+  .cc-lane ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 30px; align-items: stretch; }
+  .cc-lane li { display: flex; align-items: center; }
+  .cc-lane--with ol { grid-auto-columns: minmax(0, 1fr); max-width: 60%; }
+}
+
+/* header design shown in laptop + phone frames */
+.cc-hero__img--mock .cc-mock { padding-bottom: 28px; margin-right: 14px; }
+.cc-hero__img--mock .cc-browser { box-shadow: 0 30px 60px rgba(4, 22, 32, .45); }
+.cc-hero__img--mock .cc-browser__screen { aspect-ratio: 16 / 10.5; }
+.cc-hero__img--mock .cc-phone { width: 30%; right: -14px; bottom: -6px; box-shadow: 0 24px 50px rgba(4, 22, 32, .5); }
+@media (max-width: 720px) {
+  .cc-hero__img--mock .cc-mock { margin-right: 8px; padding-bottom: 20px; }
+  .cc-hero__img--mock .cc-phone { width: 32%; right: -8px; }
+}
+
 </style>
 </head>
 <body>
@@ -1685,8 +1707,14 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <h1 id="ac-title">Would you visit a museum if you didn’t know the address?</h1>
             <p class="cc-hero__sub">A digital accessibility investigation and redesign of the Amon Carter Museum’s pre-visit experience</p>
           </div>
-          <figure class="cc-hero__img cc-hero__img--design">
-            <img loading="lazy" decoding="async" src="img/carter-sc-map1.jpg" width="1191" height="1228" alt="The final interactive sensory map: floor tabs, the first-floor plan with numbered markers for each access need, and the list of access needs visitors can select.">
+          <figure class="cc-hero__img cc-hero__img--mock">
+            <div class="cc-mock">
+              <div class="cc-browser">
+                <div class="cc-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>cartermuseum.org</span></div>
+                <div class="cc-browser__screen"><img loading="lazy" decoding="async" src="img/carter-sc-map1.jpg" width="1191" height="1228" alt="The final interactive sensory map on desktop: floor tabs, the first-floor plan with numbered markers for each access need, and the list of access needs visitors can select."></div>
+              </div>
+              <div class="cc-phone"><div class="cc-phone__screen"><img loading="lazy" decoding="async" src="img/carter-sc-mmap.jpg" width="394" height="1281" alt="The same sensory map on a phone, with the access needs folded into a menu above the floor plan."></div></div>
+            </div>
           </figure>
         </div>
       </header>
@@ -1724,15 +1752,31 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       </section>
 
       <!-- Showcase: project video + final designs in device frames -->
-      <section class="cc-showcase" aria-labelledby="ac-show-title">
-        <h2 id="ac-show-title" class="cc-vh">Final designs at a glance</h2>
-        <div class="cc-full cc-reel">
-          <div class="cc-in">
-            <figure class="cc-reel__fig">
-              <video class="cc-reel__video" src="img/carter-pyv-video.mp4" poster="img/carter-pyv-video-poster.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Plan Your Visit, redesigned: narrated walkthrough video"></video>
-            </figure>
+      <div class="cc-full cc-reel">
+        <div class="cc-in">
+          <figure class="cc-reel__fig">
+            <video class="cc-reel__video" src="img/carter-pyv-video.mp4" poster="img/carter-pyv-video-poster.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Plan Your Visit, redesigned: narrated walkthrough video"></video>
+          </figure>
+        </div>
+      </div>
+      <section class="cc-section cc-intro" aria-label="Introduction">
+        <p class="cc-lead">For most people, planning a museum trip means checking the hours and address. For a disabled visitor, it can also mean finding out whether they can enter independently, where they can rest or whether the galleries will be too loud.</p>
+        <p>When this information is difficult to find online, visitors may have to call the museum or depend on someone else to help them plan. Neither is an equally accessible alternative for everyone.</p>
+        <p>In collaboration with the <a href="https://www.cartermuseum.org/" target="_blank" rel="noopener">Amon Carter Museum of American Art</a>, I investigated barriers to independent visit planning and worked with my team to develop a more accessible digital experience.</p>
+      </section>
+      <section class="cc-section" aria-labelledby="ac-result">
+        <h2 id="ac-result">Designing for greater visitor independence</h2>
+        <div class="cc-summary__grid cc-summary__grid--solo">
+          <div class="cc-summary__text">
+            <p>We developed an interactive sensory map and redesigned the museum’s Plan Your Visit and Accessibility pages to help visitors locate accommodations, anticipate sensory conditions and familiarize themselves with the museum before arriving.</p>
+            <p>I worked across research, accessibility evaluation, concept development and design refinement. I also led and independently completed all accessibility annotations for both redesigned pages, translating our findings into technical implementation guidance for the museum’s developers.</p>
+            <p>Our proposed experience addresses the need for independently accessible pre-visit information, reducing the potential dependence on museum staff and allowing visitors to plan according to their individual needs.</p>
           </div>
         </div>
+      </section>
+
+      <section class="cc-showcase" aria-labelledby="ac-show-title">
+        <h2 id="ac-show-title" class="cc-vh">Final designs at a glance</h2>
 
         <div class="cc-full cc-show cc-show--teal">
           <div class="cc-in cc-show__in">
@@ -1787,24 +1831,9 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         </div>
       </section>
 
-      <section class="cc-section cc-intro" aria-label="Introduction">
-        <p class="cc-lead">For most people, planning a museum trip means checking the hours and address. For a disabled visitor, it can also mean finding out whether they can enter independently, where they can rest or whether the galleries will be too loud.</p>
-        <p>When this information is difficult to find online, visitors may have to call the museum or depend on someone else to help them plan. Neither is an equally accessible alternative for everyone.</p>
-        <p>In collaboration with the <a href="https://www.cartermuseum.org/" target="_blank" rel="noopener">Amon Carter Museum of American Art</a>, I investigated barriers to independent visit planning and worked with my team to develop a more accessible digital experience.</p>
-      </section>
 
-      <section class="cc-section" aria-labelledby="ac-result">
-        <h2 id="ac-result">Designing for greater visitor independence</h2>
-        <div class="cc-summary__grid cc-summary__grid--solo">
-          <div class="cc-summary__text">
-            <p>We developed an interactive sensory map and redesigned the museum’s Plan Your Visit and Accessibility pages to help visitors locate accommodations, anticipate sensory conditions and familiarize themselves with the museum before arriving.</p>
-            <p>I worked across research, accessibility evaluation, concept development and design refinement. I also led and independently completed all accessibility annotations for both redesigned pages, translating our findings into technical implementation guidance for the museum’s developers.</p>
-            <p>Our proposed experience addresses the need for independently accessible pre-visit information, reducing the potential dependence on museum staff and allowing visitors to plan according to their individual needs.</p>
-          </div>
-        </div>
-      </section>
 
-      <section class="cc-section cc-full cc-blue" aria-labelledby="ac-why">
+      <section class="cc-section cc-full cc-white" aria-labelledby="ac-why">
         <div class="cc-in">
           <h2 id="ac-why">Identifying the barriers to independent visit planning</h2>
           <p>During our initial meeting with the museum, we investigated its existing accessibility initiatives and the challenges staff encountered when communicating accommodations to visitors.</p>
