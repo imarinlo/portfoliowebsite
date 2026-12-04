@@ -638,7 +638,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
 
 /* sub-navigation bar */
 .cc-subnav { background: var(--cc-cream); border-bottom: 1px solid var(--cc-line); }
-.cc-subnav ul { display: flex; gap: 4px 30px; overflow-x: auto; scrollbar-width: none; padding: 18px 0 16px; }
+.cc-subnav ul { position: relative; display: flex; gap: 4px 30px; overflow-x: auto; scrollbar-width: none; padding: 18px 0 16px; }
 .cc-subnav ul::-webkit-scrollbar { display: none; }
 .cc-subnav a { white-space: nowrap; font: 500 16px/24px var(--cc-head); color: var(--cc-ink); text-decoration: none; padding: 6px 0; border-bottom: 3px solid transparent; }
 .cc-subnav a:hover { border-bottom-color: var(--cc-blue); }
@@ -974,6 +974,95 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
 .cc-deliv--dark .cc-deliv__label, .cc-deliv--dark .cc-deliv__type { color: #fff; border-color: rgba(255,255,255,.5); }
 .cc .cc-deliv--dark a { color: #fff !important; }
 .cc .cc-deliv--dark .cc-deliv__label { color: #fff !important; }
+
+/* sticky case study navigation */
+.cc-subnav { position: sticky; top: 0; z-index: 20; box-shadow: 0 6px 16px -12px rgba(18, 40, 52, .35); }
+.cc [id^="ac-"] { scroll-margin-top: 86px; }
+.cc-subnav a[aria-current="true"] { border-bottom-color: var(--cc-blue); color: var(--cc-blue); }
+
+/* overview (role, partner, duration, tools, skills) above the video */
+.cc-overview { padding-top: 40px !important; padding-bottom: 8px; }
+.cc-overview .cc-facts { margin-bottom: 22px; }
+
+/* design image as the header picture */
+.cc-hero__img--design img { object-position: center top; background: #fff; border-radius: 10px; }
+
+/* back to top */
+.cc-top { margin: 56px 0 8px; text-align: center; }
+.cc-top a { display: inline-flex; align-items: center; gap: 8px; font: 600 16px/24px var(--cc-head); color: var(--cc-blue); text-decoration: none;
+  padding: 12px 22px; border: 2px solid var(--cc-blue); border-radius: 999px; background: #fff; }
+.cc-top a:hover { background: var(--cc-blue); color: #fff; }
+
+/* clickable steps that drive the keyboard animation */
+.cc .cc-steps__hint { font: 400 14px/20px var(--cc-head); color: var(--cc-ink-2); margin: 18px 0 -8px; }
+.cc-steps--live li { padding: 0; }
+.cc-steps--live li::before { padding: 12px 0 0 12px; }
+.cc-step { all: unset; box-sizing: border-box; flex: 1; cursor: pointer; padding: 8px 12px 8px 0; font: 500 15px/21px var(--cc-head); color: var(--cc-ink); }
+.cc-step:hover { text-decoration: underline; text-underline-offset: 3px; }
+.cc-step:focus-visible { outline: 3px solid var(--cc-blue); outline-offset: 2px; border-radius: 4px; }
+.cc-steps--live li.is-now .cc-step { font-weight: 600; }
+
+/* ---------- feedback round: clearer affordances + phone spacing ---------- */
+/* "Go to:" label on the sticky nav */
+.cc-subnav__in { display: flex; align-items: center; gap: 18px; }
+.cc .cc-subnav__label { flex: none; margin: 0; font: 600 12px/16px var(--cc-head); letter-spacing: .12em; text-transform: uppercase; color: var(--cc-ink-2); }
+.cc-subnav__in ul { flex: 1; min-width: 0; }
+.cc-subnav a { text-decoration: underline; text-decoration-color: rgba(28, 83, 105, .35); text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.cc-subnav a:hover, .cc-subnav a[aria-current="true"] { text-decoration: none; }
+
+/* skills: plain text, not button-like pills */
+.cc-skills ul { gap: 4px 0; }
+.cc-skills li { background: none; border: 0; border-radius: 0; padding: 0; font: 500 16px/26px var(--cc-head); color: var(--cc-ink); }
+.cc-skills li:not(:last-child)::after { content: "·"; margin: 0 10px; color: var(--cc-ink-2); }
+.cc-overview { padding-bottom: 40px !important; }
+
+/* showcase tags: plain text too */
+.cc-tags { gap: 4px 0; }
+.cc-tags li { border: 0; border-radius: 0; padding: 0; font: 600 14px/22px var(--cc-head); }
+.cc-tags li:not(:last-child)::after { content: "·"; margin: 0 10px; opacity: .7; }
+
+/* visit-planning journey: labels, not buttons */
+.cc-lane li { background: rgba(255, 255, 255, .1); color: #fff; padding: 8px 14px; border-left: 3px solid rgba(255, 255, 255, .55); }
+.cc-lane--without .cc-lane__end { box-shadow: none; border-left-color: var(--cc-pink); background: rgba(206, 66, 116, .22); }
+.cc-lane--with .cc-lane__end { background: rgba(240, 171, 0, .22); color: #fff; border-left-color: var(--cc-mustard); }
+.cc-lane + .cc-lane { margin-top: 14px; }
+
+/* stage numbers above headings */
+.cc .cc-stagetag { display: flex; align-items: center; gap: 10px; margin: 0 0 12px !important; font: 600 13px/18px var(--cc-head); letter-spacing: .1em; text-transform: uppercase; color: var(--cc-blue); }
+.cc-stagetag__num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 2px solid currentColor; font-size: 13px; letter-spacing: 0; }
+.cc-blue .cc-stagetag { color: #fff !important; }
+
+/* process stages are links to their sections */
+.cc-stages li { position: relative; }
+.cc-stage__link { color: inherit; text-decoration: underline; text-decoration-color: rgba(28, 83, 105, .35); text-underline-offset: 4px; }
+.cc-stage__link::after { content: ""; position: absolute; inset: -6px; z-index: 1; border-radius: 10px; }
+.cc-stages li:hover .cc-stage__link { text-decoration-color: currentColor; }
+.cc-stages li:hover::before { background: var(--cc-blue); color: #fff; }
+.cc-stage__link:focus-visible { outline: none; }
+.cc-stage__link:focus-visible::after { outline: 3px solid var(--cc-blue); outline-offset: 2px; }
+
+@media (max-width: 720px) {
+  .cc-overview { padding-bottom: 48px !important; }
+  .cc-overview .cc-facts { row-gap: 22px; margin-bottom: 26px; }
+  .cc-subnav__in { gap: 12px; }
+  /* journey: one step per line, arrows pointing down */
+  .cc-lane { gap: 12px; }
+  .cc-lane + .cc-lane { margin-top: 30px; }
+  .cc-lane ol { flex-direction: column; align-items: stretch; gap: 26px; }
+  .cc-lane li:not(:last-child)::after { content: "↓"; right: auto; left: 16px; top: auto; bottom: -24px; transform: none; }
+  .cc .cc-stagetag { font-size: 12px; }
+}
+.cc .cc-subnav__label { margin: 0 !important; align-self: center; padding-top: 2px; }
+.cc-stagetag + h2 { scroll-margin-top: 140px; }
+/* skills and tags: small markers instead of separators, so nothing dangles at line ends */
+.cc-skills ul, .cc-tags { gap: 6px 22px; }
+.cc-skills li:not(:last-child)::after, .cc-tags li:not(:last-child)::after { content: none; }
+.cc-skills li::before, .cc-tags li::before { content: ""; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; opacity: .55; margin-right: 9px; vertical-align: 3px; }
+.cc-skills li::before { background: var(--cc-teal); opacity: 1; }
+.cc .cc-stagetag + h2[id] { scroll-margin-top: 150px; }
+@media (max-width: 720px) {
+  .cc-scope__x { display: none !important; }
+}
 
 </style>
 </head>
@@ -1596,13 +1685,14 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <h1 id="ac-title">Would you visit a museum if you didn’t know the address?</h1>
             <p class="cc-hero__sub">A digital accessibility investigation and redesign of the Amon Carter Museum’s pre-visit experience</p>
           </div>
-          <figure class="cc-hero__img">
-            <img src="img/amon-header.jpg" width="900" height="600" alt="The Amon Carter Museum of American Art in Fort Worth, a pale stone building with tall arched windows behind a black sign with the museum's name">
+          <figure class="cc-hero__img cc-hero__img--design">
+            <img loading="lazy" decoding="async" src="img/carter-sc-map1.jpg" width="1191" height="1228" alt="The final interactive sensory map: floor tabs, the first-floor plan with numbered markers for each access need, and the list of access needs visitors can select.">
           </figure>
         </div>
       </header>
       <nav class="cc-full cc-subnav" aria-label="Sections of this case study">
-        <div class="cc-in">
+        <div class="cc-in cc-subnav__in">
+          <p class="cc-subnav__label" aria-hidden="true">Go to:</p>
           <ul>
             <li><a href="#ac-result" data-jump>Result</a></li>
             <li><a href="#ac-why" data-jump>Barriers</a></li>
@@ -1617,6 +1707,21 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         </div>
       </nav>
 
+
+      <section class="cc-section cc-overview" aria-label="Project overview">
+        <dl class="cc-facts">
+          <div><dt>Role</dt><dd>UX Researcher &amp; Designer</dd></div>
+          <div><dt>Community partner</dt><dd>Amon Carter Museum of American Art</dd></div>
+          <div><dt>Duration</dt><dd>One semester</dd></div>
+          <div><dt>Tools</dt><dd>Figma and browser accessibility testing tools</dd></div>
+        </dl>
+        <div class="cc-skills">
+          <h3 class="cc-mini">Skills</h3>
+          <ul>
+            <li>UX research</li><li>Digital accessibility</li><li>Competitive analysis</li><li>Accessibility auditing</li><li>Research synthesis</li><li>Interaction design</li><li>Prototyping</li><li>Developer handoff</li>
+          </ul>
+        </div>
+      </section>
 
       <!-- Showcase: project video + final designs in device frames -->
       <section class="cc-showcase" aria-labelledby="ac-show-title">
@@ -1697,24 +1802,6 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <p>Our proposed experience addresses the need for independently accessible pre-visit information, reducing the potential dependence on museum staff and allowing visitors to plan according to their individual needs.</p>
           </div>
         </div>
-        <dl class="cc-facts">
-          <div><dt>Role</dt><dd>UX Researcher &amp; Designer</dd></div>
-          <div><dt>Community partner</dt><dd>Amon Carter Museum of American Art</dd></div>
-          <div><dt>Duration</dt><dd>One semester</dd></div>
-          <div><dt>Tools</dt><dd>Figma and browser accessibility testing tools</dd></div>
-        </dl>
-        <div class="cc-skills">
-          <h3 class="cc-mini">Skills</h3>
-          <ul>
-            <li>UX research</li><li>Digital accessibility</li><li>Competitive analysis</li><li>Accessibility auditing</li><li>Research synthesis</li><li>Interaction design</li><li>Prototyping</li><li>Developer handoff</li>
-          </ul>
-        </div>
-        <ul class="cc-stats" aria-label="Project results">
-          <li class="cc-stat"><strong>20</strong><span>accessibility criteria evaluated</span></li>
-          <li class="cc-stat"><strong>3</strong><span>browsers tested</span></li>
-          <li class="cc-stat"><strong>3</strong><span>design concepts developed</span></li>
-          <li class="cc-stat"><strong>2</strong><span>pages redesigned and annotated</span></li>
-        </ul>
       </section>
 
       <section class="cc-section cc-full cc-blue" aria-labelledby="ac-why">
@@ -1749,17 +1836,18 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         <p>I combined research into disabled visitors’ experiences with technical accessibility evaluation to understand both what information visitors needed and what prevented them from accessing it.</p>
         <p>I worked collaboratively across the research and design process and took individual ownership of the accessibility annotation deliverable.</p>
         <ol class="cc-stages" aria-label="From accessibility investigation to implementation">
-          <li><h3>Investigate</h3><p>Community partner discovery and lived-experience research</p><p class="cc-out">Established visitor needs</p></li>
-          <li><h3>Evaluate</h3><p>WCAG audit and existing website analysis</p><p class="cc-out">Identified technical and informational barriers</p></li>
-          <li><h3>Explore</h3><p>Competitive analysis and research synthesis</p><p class="cc-out">Identified design opportunities</p></li>
-          <li><h3>Develop</h3><p>Three research-informed design concepts</p><p class="cc-out">Proposed alternative solutions</p></li>
-          <li><h3>Collaborate</h3><p>Community partner review and concept evaluation</p><p class="cc-out">Prioritized the sensory map</p></li>
-          <li><h3>Refine</h3><p>Sensory map and website redesign</p><p class="cc-out">Translated findings into interactions</p></li>
-          <li class="cc-stage--me"><h3>Document</h3><p>Accessibility annotations and developer handoff</p><p class="cc-out">Independently owned and completed</p></li>
+          <li><h3><a href="#ac-research" data-jump class="cc-stage__link">Investigate<span class="cc-vh">: go to this section</span></a></h3><p>Community partner discovery and lived-experience research</p><p class="cc-out">Established visitor needs</p></li>
+          <li><h3><a href="#ac-audit" data-jump class="cc-stage__link">Evaluate<span class="cc-vh">: go to this section</span></a></h3><p>WCAG audit and existing website analysis</p><p class="cc-out">Identified technical and informational barriers</p></li>
+          <li><h3><a href="#ac-comp" data-jump class="cc-stage__link">Explore<span class="cc-vh">: go to this section</span></a></h3><p>Competitive analysis and research synthesis</p><p class="cc-out">Identified design opportunities</p></li>
+          <li><h3><a href="#ac-concepts" data-jump class="cc-stage__link">Develop<span class="cc-vh">: go to this section</span></a></h3><p>Three research-informed design concepts</p><p class="cc-out">Proposed alternative solutions</p></li>
+          <li><h3><a href="#ac-partner" data-jump class="cc-stage__link">Collaborate<span class="cc-vh">: go to this section</span></a></h3><p>Community partner review and concept evaluation</p><p class="cc-out">Prioritized the sensory map</p></li>
+          <li><h3><a href="#ac-design" data-jump class="cc-stage__link">Refine<span class="cc-vh">: go to this section</span></a></h3><p>Sensory map and website redesign</p><p class="cc-out">Translated findings into interactions</p></li>
+          <li class="cc-stage--me"><h3><a href="#ac-annot" data-jump class="cc-stage__link">Document<span class="cc-vh">: go to this section</span></a></h3><p>Accessibility annotations and developer handoff</p><p class="cc-out">Independently owned and completed</p></li>
         </ol>
       </section>
 
       <section class="cc-section" aria-labelledby="ac-research">
+        <p class="cc-stagetag"><span class="cc-stagetag__num">01</span> Stage 1 · Investigate</p>
         <h2 id="ac-research">Investigating what visitors need before arriving</h2>
         <p>I examined published accounts of disabled visitors’ museum experiences to understand how they prepare for unfamiliar environments and what influences their decision to visit.</p>
         <p>Through our lived-experience desk research, we identified three recurring challenges:</p>
@@ -1769,10 +1857,11 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
           <li class="cc-finding"><h3>Uncertainty about unfamiliar spaces</h3><p>Visitors need information about noise, lighting, seating and physical layout to prepare for their surroundings.</p><p class="cc-implies"><span>Design response</span>Connect sensory information to a floor plan.</p></li>
         </ol>
         <p>I used these findings to inform our evaluation of the Carter’s website, looking beyond whether accessibility information existed to examine how easily visitors could locate, interpret and use it.</p>
-        <div class="cc-deliv"><p class="cc-deliv__label">Project deliverables</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li></ul></div>
+        <div class="cc-deliv"><p class="cc-deliv__label">Read the full desk research</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li></ul></div>
       </section>
 
       <section class="cc-section" aria-labelledby="ac-audit">
+        <p class="cc-stagetag"><span class="cc-stagetag__num">02</span> Stage 2 · Evaluate</p>
         <h2 id="ac-audit">Evaluating the website’s digital accessibility</h2>
         <p>To identify technical barriers, we conducted an audit using the Web Content Accessibility Guidelines (WCAG), an internationally recognized set of guidelines for making digital content accessible to people with disabilities.</p>
         <div class="cc-scope" role="img" aria-label="Audit scope: 20 success criteria, on the homepage and Plan Your Visit page, in Safari, Chrome and Firefox">
@@ -1791,11 +1880,12 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <h3>Keyboard navigation</h3>
             <p>During our Safari testing, we identified interactive elements that could not be reached using a keyboard, including dropdown menus, search results and accessibility-related content. We also identified missing or difficult-to-see focus indicators.</p>
             <p>These barriers can prevent visitors who cannot use a mouse from accessing essential website information.</p>
-            <ol class="cc-steps">
-              <li>Focus lands on Visit</li>
-              <li>Its dropdown menu can’t be opened</li>
-              <li>Focus moves across the main menu</li>
-              <li>Search shows no focus outline</li>
+            <p class="cc-steps__hint" id="ac-steps-hint">Select a step to see it in the animation.</p>
+            <ol class="cc-steps cc-steps--live" aria-describedby="ac-steps-hint">
+              <li><button type="button" class="cc-step" data-frame="8">Focus lands on Visit</button></li>
+              <li><button type="button" class="cc-step" data-frame="42">Its dropdown menu can’t be opened</button></li>
+              <li><button type="button" class="cc-step" data-frame="100">Focus moves across the main menu</button></li>
+              <li><button type="button" class="cc-step" data-frame="182">Search shows no focus outline</button></li>
             </ol>
           </div>
           <figure class="cc-anim" data-lottie="lot-keyboard" data-still="40" data-kind="keyboard">
@@ -1821,11 +1911,12 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
           </figure>
         </div>
         <p>Combining the audit with lived-experience research allowed us to identify issues that technical compliance alone would not necessarily reveal, particularly the effort required to find specific accessibility information.</p>
-        <div class="cc-deliv"><p class="cc-deliv__label">Project deliverables</p><ul><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG audit spreadsheet<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li></ul></div>
+        <div class="cc-deliv"><p class="cc-deliv__label">See the full audit</p><ul><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG audit spreadsheet<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li></ul></div>
       </section>
 
       <section class="cc-section cc-full cc-white" aria-labelledby="ac-gap">
         <div class="cc-in">
+          <p class="cc-stagetag"><span class="cc-stagetag__num">02</span> Stage 2 · Evaluate</p>
           <h2 id="ac-gap">Connecting accessibility information to the physical museum</h2>
           <p>I examined how the museum presented its existing accommodations and identified an opportunity to connect that information to the physical layout of the building.</p>
           <p>The existing museum map was available as a PDF download on Plan Your Visit but was absent from the Accessibility page, which contained 15 expandable FAQ topics about available accommodations.</p>
@@ -1853,6 +1944,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       </section>
 
       <section class="cc-section" aria-labelledby="ac-comp">
+        <p class="cc-stagetag"><span class="cc-stagetag__num">03</span> Stage 3 · Explore</p>
         <h2 id="ac-comp">Exploring established museum accessibility practices</h2>
         <p>I contributed to a competitive analysis of cultural institutions to identify existing approaches to accessible visit planning and evaluate how they could inform our designs.</p>
         <p>We examined social narratives from the Guggenheim and the Metropolitan Museum of Art, an established museum accessibility practice that uses photographs and descriptions to familiarize visitors with an environment.</p>
@@ -1882,6 +1974,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
 
       <section class="cc-section cc-full cc-blue" aria-labelledby="ac-concepts">
         <div class="cc-in">
+          <p class="cc-stagetag"><span class="cc-stagetag__num">04</span> Stage 4 · Develop</p>
           <h2 id="ac-concepts">Translating research into design opportunities</h2>
           <p>I synthesized our research and accessibility findings with my team to frame our design challenge:</p>
           <p class="cc-hmw">How might we help visitors understand the museum’s physical and sensory environment before they arrive?</p>
@@ -1896,6 +1989,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       </section>
 
       <section class="cc-section" aria-labelledby="ac-partner">
+        <p class="cc-stagetag"><span class="cc-stagetag__num">05</span> Stage 5 · Collaborate</p>
         <h2 id="ac-partner">Evaluating our concepts with the community partner</h2>
         <p>We invited our community partner to explore our early design directions and actively sought their feedback on visitor needs, existing resources and implementation considerations.</p>
         <p>Through this discussion, we established that a busy-time guide was less relevant to the Carter because the museum is generally quiet outside of events. A social narrative was already part of the museum’s future plans and would require additional on-site documentation.</p>
@@ -1911,6 +2005,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       </section>
 
       <section class="cc-section" aria-labelledby="ac-design">
+        <p class="cc-stagetag"><span class="cc-stagetag__num">06</span> Stage 6 · Refine</p>
         <h2 id="ac-design">Designing an experience around individual accessibility needs</h2>
         <p>I worked with my team to refine the sensory map and redesign the pre-visit experience. Two design decisions were central to our approach.</p>
         <div class="cc-anim-row">
@@ -1954,6 +2049,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       <section class="cc-section cc-full cc-white" aria-labelledby="ac-annot">
         <div class="cc-in">
           <p class="cc-kicker"><span class="cc-tag cc-tag--me">Led by me</span></p>
+          <p class="cc-stagetag"><span class="cc-stagetag__num">07</span> Stage 7 · Document</p>
           <h2 id="ac-annot">Leading the accessibility annotations and developer handoff</h2>
           <p>I took full ownership of the accessibility annotations for the redesigned Plan Your Visit and Accessibility pages.</p>
           <p>Having identified keyboard navigation and focus visibility issues during our audit, I recognized that visual mockups alone would not communicate all the requirements necessary for accessible implementation.</p>
@@ -1970,7 +2066,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
               <figcaption><strong>Accessible names, semantic roles and landmarks</strong>Detail specifications for developers</figcaption>
             </figure>
           </div>
-          <div class="cc-deliv"><p class="cc-deliv__label">Project deliverables</p><ul><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
+          <div class="cc-deliv"><p class="cc-deliv__label">See the annotations in more depth</p><ul><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
         </div>
       </section>
 
@@ -1997,7 +2093,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <figcaption><strong>Plan Your Visit</strong>Mobile</figcaption>
           </figure>
         </div>
-        <div class="cc-deliv"><p class="cc-deliv__label">Project deliverables</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG accessibility audit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
+        <div class="cc-deliv"><p class="cc-deliv__label">Explore the project in more depth</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG accessibility audit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
       </section>
 
       <section class="cc-section" aria-labelledby="ac-learned">
@@ -2006,6 +2102,8 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         <p>Leading the accessibility annotations challenged me to consider how someone would experience our designs without relying on their visual appearance and how I could communicate those requirements to developers.</p>
         <p>Collaborating directly with the museum also strengthened my ability to balance visitor needs with organizational considerations, particularly the importance of maintaining accurate accessibility information as the museum’s environment changes.</p>
       </section>
+
+      <p class="cc-top"><a href="#ac-title" data-jump>Back to top <span aria-hidden="true">↑</span></a></p>
 
       <nav class="pf-panel pf-next" aria-label="Next case study">
         <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNjAgOTAiPjxkZWZzPjxmaWx0ZXIgaWQ9InciIHg9Ii01JSIgeT0iLTUlIiB3aWR0aD0iMTEwJSIgaGVpZ2h0PSIxMTAlIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC4wMzUiIG51bU9jdGF2ZXM9IjIiIHNlZWQ9IjQiPjwvZmVUdXJidWxlbmNlPjxmZURpc3BsYWNlbWVudE1hcCBpbj0iU291cmNlR3JhcGhpYyIgc2NhbGU9IjMiPjwvZmVEaXNwbGFjZW1lbnRNYXA+PC9maWx0ZXI+PC9kZWZzPjxnIGZpbHRlcj0idXJsKCN3KSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjM2IyNDE4IiBzdHJva2Utd2lkdGg9IjIuNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTMwIDQ1IEM1MCAxOCAxMDAgMTggMTE4IDQ1IEMxMDAgNzIgNTAgNzIgMzAgNDUgWiIgZmlsbD0iI2UzYTMzYiI+PC9wYXRoPgo8cGF0aCBkPSJNMTE4IDQ1IEwxNDYgMjIgTDE0MCA0NSBMMTQ2IDY4IFoiIGZpbGw9IiNlM2EzM2IiPjwvcGF0aD4KPGNpcmNsZSBjeD0iNTIiIGN5PSI0MCIgcj0iNCIgZmlsbD0iIzNiMjQxOCI+PC9jaXJjbGU+CjxwYXRoIGQ9Ik03MCAzMCBxOCAxNSAwIDMwIE04NiAzMCBxOCAxNSAwIDMwIiBzdHJva2Utd2lkdGg9IjEuOCI+PC9wYXRoPgo8cGF0aCBkPSJNMzYgNTIgcTYgMiAxMCAtMiIgc3Ryb2tlLXdpZHRoPSIxLjgiPjwvcGF0aD4KPC9nPjwvc3ZnPg==" alt="Illustration: a fish-shaped snack">
@@ -2351,7 +2449,11 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
       const onFrame = f => {
         if (steps && steps.length) {
           const n = f < 20 ? 0 : f < 60 ? 1 : f < 150 ? 2 : f < 210 ? 3 : 0;
-          steps.forEach((li, k) => li.classList.toggle('is-now', k === n));
+          steps.forEach((li, k) => {
+            li.classList.toggle('is-now', k === n);
+            const b = li.querySelector('.cc-step');
+            if (b) { if (k === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }
+          });
         }
         shows.forEach(([el, a, b]) => el.classList.toggle('is-on', f >= a && f < b));
         if (needs.length) { const n = Math.floor((f + 4) / 54) % needs.length; needs.forEach((li, k) => li.classList.toggle('is-on', k === n)); }
@@ -2367,6 +2469,14 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         if (!userPaused && visible) anim.play(); else anim.pause();
       };
       btn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+      // clicking a step jumps the animation to that moment and holds it there
+      fig.closest('.cc-anim-row')?.querySelectorAll('.cc-step[data-frame]').forEach(b => b.addEventListener('click', () => {
+        const f = +b.dataset.frame;
+        userPaused = true;
+        anim.goToAndStop(f, true);
+        onFrame(f);
+        sync();
+      }));
       new IntersectionObserver(es => { visible = es[0].isIntersecting; sync(); }, { threshold: 0.25 }).observe(stage);
       sync();
     });
@@ -2382,6 +2492,35 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
     target.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     target.focus({ preventScroll: true });
   }));
+
+  // highlight the section you're reading in each sticky case-study nav
+  document.querySelectorAll('.cc-subnav').forEach(nav => {
+    const links = [...nav.querySelectorAll('a[href^="#"]')];
+    const heads = links.map(a => document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+    if (!heads.length) return;
+    const ul = nav.querySelector('ul');
+    let ticking = false, last = null;
+    const update = () => {
+      ticking = false;
+      if (!nav.offsetParent) return;            // case study not on screen
+      let current = null;
+      heads.forEach(h => { if (h.getBoundingClientRect().top < 190) current = h; });
+      if (current === last) return;
+      last = current;
+      links.forEach(a => {
+        if (current && a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'true');
+        else a.removeAttribute('aria-current');
+      });
+      const on = links.find(a => a.hasAttribute('aria-current'));
+      if (on && ul && ul.scrollWidth > ul.clientWidth)
+        ul.scrollTo({ left: Math.max(0, on.offsetLeft - 16), behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    };
+    const onScroll = () => { if (!ticking) { ticking = true; setTimeout(update, 60); } };
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', onScroll);
+    addEventListener('hashchange', () => { last = undefined; onScroll(); });
+    update();
+  });
 
   // Cat stamp board (from the Play template)
   document.querySelectorAll('[data-stamp]').forEach(root => {
