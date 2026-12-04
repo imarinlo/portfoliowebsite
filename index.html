@@ -493,6 +493,8 @@ body { margin: 0; }
 /* A shorter wide scene: the whole drawing, centered, capped in height */
 .pf-scene--short > img:not(.pf-peek):not(.pf-tail) { max-height: 300px; object-fit: contain; }
 /* A wider page than the design system's 880px column (1160px) */
+.pf-grid-3--two { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+@media (max-width: 720px) { .pf-grid-3--two { grid-template-columns: 1fr !important; } }
 .pf-header, .pf-footer, .pf-home, .pf-about, .pf-play, .pf-cs { max-width: 1160px; }
 .pf-form__done[hidden], .pf-form[hidden] { display: none !important; }
 /* Timeline labels without exact dates, styled like the template's <time> */
@@ -1086,6 +1088,40 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
   .cc-hero__img--mock .cc-phone { width: 32%; right: -8px; }
 }
 
+/* ---------- numbered markers on design images, with a key ---------- */
+.cc-pins { gap: 14px; }
+.cc-pinwrap { position: relative; }
+.cc-pinwrap img { display: block; width: 100%; height: auto; }
+.cc-pin { position: absolute; transform: translate(-50%, -50%); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: var(--cc-mustard); color: var(--cc-ink); font: 700 14px/1 var(--cc-head); border: 2px solid #fff; box-shadow: 0 2px 8px rgba(18, 40, 52, .35);
+  transition: transform .15s ease, box-shadow .15s ease; pointer-events: none; }
+.cc-pin.is-hot { transform: translate(-50%, -50%) scale(1.3); box-shadow: 0 0 0 5px rgba(240, 171, 0, .45), 0 2px 8px rgba(18, 40, 52, .35); }
+.cc-pinkey { list-style: none; padding: 0; margin: 6px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; }
+.cc-pinkey__btn { all: unset; box-sizing: border-box; display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 10px; width: 100%; cursor: pointer;
+  padding: 8px 10px; border-radius: 8px; font: 400 15px/22px var(--cc-head); color: var(--cc-ink); }
+.cc-pinkey__btn strong { font-weight: 600; }
+.cc-pinkey__btn:hover, .cc-pinkey__btn.is-hot { background: rgba(240, 171, 0, .16); }
+.cc-pinkey__btn:focus-visible { outline: 3px solid var(--cc-blue); outline-offset: 1px; }
+.cc-pinkey__n { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--cc-mustard); font: 700 13px/1 var(--cc-head); }
+@media (prefers-reduced-motion: reduce) { .cc-pin { transition: none; } }
+
+/* final designs: one desktop design per row, phones centered together */
+.cc-final { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; gap: 56px !important; margin-top: 40px; }
+.cc-final__wide { grid-column: auto !important; width: 100%; max-width: 880px; justify-self: center; }
+.cc-final__wide img { aspect-ratio: auto !important; object-fit: initial !important; border: 1px solid var(--cc-line); border-radius: 8px; }
+.cc-final__phones { display: grid; grid-template-columns: repeat(2, minmax(0, 320px)); gap: 40px; justify-content: center; align-items: start; }
+.cc-final__phone img { aspect-ratio: auto !important; object-fit: initial !important; border: 1px solid var(--cc-line); border-radius: 18px; }
+.cc-final__phone .cc-pinkey { grid-template-columns: 1fr; }
+.cc-final__phone .cc-pin { width: 26px; height: 26px; font-size: 13px; }
+.cc-annot-shots .cc-pinwrap img { border: 1px solid var(--cc-line); border-radius: 8px; }
+
+@media (max-width: 720px) {
+  .cc-pinkey { grid-template-columns: 1fr; }
+  .cc-pin { width: 24px; height: 24px; font-size: 12px; border-width: 1.5px; }
+  .cc-final__phones { grid-template-columns: minmax(0, 300px); gap: 48px; }
+}
+.cc-shot figcaption .cc-fullsize { display: inline-block; margin-top: 4px; font: 600 14px/20px var(--cc-head); color: var(--cc-blue); text-underline-offset: 3px; }
+
 </style>
 </head>
 <body>
@@ -1128,7 +1164,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
 
       <section aria-labelledby="home-work" class="pf-stack">
         <div class="pf-section-head">
-          <div><h2 id="home-work">Selected work</h2><p>4 research-led case studies</p></div>
+          <div><h2 id="home-work">Selected work</h2><p>3 research-led case studies</p></div>
           <a class="pf-btn pf-btn--sm" href="#work">All work →</a>
         </div>
         <article class="pf-card pf-card--featured pf-dd pf-dd--a">
@@ -1142,19 +1178,9 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             <span class="pf-card__cta" aria-hidden="true">Read case study →</span>
           </div>
         </article>
-        <div class="pf-grid-3">
-          <article class="pf-card pf-dd pf-dd--a">
-            <div class="pf-card__thumb pf-card__thumb--photo"><img loading="lazy" decoding="async" src="img/nypl-card.jpg" width="560" height="373" alt="The front of the New York Public Library's Stephen A. Schwarzman Building, with its columns, stone steps and red banners"></div>
-            <div class="pf-card__body">
-              <div class="pf-card__tags"><span class="pf-tag">UX research</span><span class="pf-tag">IA</span></div>
-              <h3 class="pf-card__title"><a href="#nypl">NYPL Events redesign</a></h3>
-              <p class="pf-card__outcome"><strong>8</strong> design changes</p>
-              <p class="pf-card__meta">Web · team project</p>
-              <span class="pf-card__cta" aria-hidden="true">Read case study →</span>
-            </div>
-          </article>
+        <div class="pf-grid-3 pf-grid-3--two">
           <article class="pf-card pf-dd pf-dd--b">
-            <div class="pf-card__thumb pf-card__thumb--photo"><img loading="lazy" decoding="async" src="img/amon-card.jpg" width="560" height="373" alt="The Amon Carter Museum of American Art, a pale stone building with tall arched windows, behind its black name sign and green hedges"></div>
+            <div class="pf-card__thumb pf-card__thumb--photo"><img loading="lazy" decoding="async" src="img/carter-card.jpg" width="1440" height="960" alt="The final interactive sensory map shown in a browser window, with the mobile version on a phone beside it."></div>
             <div class="pf-card__body">
               <div class="pf-card__tags"><span class="pf-tag">Accessibility</span><span class="pf-tag">WCAG</span></div>
               <h3 class="pf-card__title"><a href="#amon-carter">Amon Carter Museum: Accessibility Investigation</a></h3>
@@ -1220,7 +1246,7 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
             </div>
           </article>
           <article class="pf-card pf-dd pf-dd--b">
-            <div class="pf-card__thumb pf-card__thumb--photo"><img loading="lazy" decoding="async" src="img/amon-card.jpg" width="560" height="373" alt="The Amon Carter Museum of American Art, a pale stone building with tall arched windows, behind its black name sign and green hedges"></div>
+            <div class="pf-card__thumb pf-card__thumb--photo"><img loading="lazy" decoding="async" src="img/carter-card.jpg" width="1440" height="960" alt="The final interactive sensory map shown in a browser window, with the mobile version on a phone beside it."></div>
             <div class="pf-card__body">
               <div class="pf-card__tags"><span class="pf-tag">Accessibility</span><span class="pf-tag">WCAG</span></div>
               <h3 class="pf-card__title"><a href="#amon-carter">Amon Carter Museum: Accessibility Investigation</a></h3>
@@ -2086,13 +2112,15 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
           <p>These specifications communicate how developers should structure the pages and implement interactions for visitors using keyboards and assistive technologies.</p>
           <p>By translating our accessibility findings into implementation guidance, I established a technical foundation for the redesigned experience and addressed requirements that would otherwise be difficult to communicate through a visual prototype.</p>
           <div class="cc-annot-shots">
-            <figure class="cc-shot">
-              <img loading="lazy" decoding="async" src="img/carter-annot-1.jpg" width="1100" height="955" alt="My annotations on the Plan Your Visit floor guide: each heading marked with its level (h2 and h3), descriptions marked as paragraphs, the floor buttons marked as buttons 10 to 12, and their keyboard tab stops numbered 28 to 30.">
-              <figcaption><strong>Heading hierarchy and keyboard focus order</strong>Plan Your Visit floor guide</figcaption>
+            <figure class="cc-shot cc-pins ">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-1.jpg" width="1100" height="955" alt="My annotations on the Plan Your Visit floor guide: each heading marked with its level (h2 and h3), descriptions marked as paragraphs, the floor buttons marked as buttons 10 to 12, and their keyboard tab stops numbered 28 to 30."><span class="cc-pin" data-pin="1" style="left:25.5%;top:2.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:26.8%;top:12%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:26.8%;top:18%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:66.5%;top:34.1%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:77.6%;top:36.6%" aria-hidden="true">5</span></div>
+              <figcaption><strong>Heading hierarchy and keyboard focus order</strong>Plan Your Visit floor guide <a class="cc-fullsize" href="img/carter-annot-1.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Heading hierarchy and keyboard focus order"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Heading level</strong> The page title is marked h2, so screen reader users can find it by heading.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Tab stops</strong> Numbered stops (#28 to #30) set the order keyboard users reach the floor buttons.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Buttons</strong> Each floor control is specified as a real button, numbered to match its detail card.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Card headings</strong> Each place in the list gets its own h3, so it can be reached by heading.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Paragraphs</strong> Descriptions are marked as paragraphs to keep the reading order clear.</span></button></li></ol>
             </figure>
-            <figure class="cc-shot">
-              <img loading="lazy" decoding="async" src="img/carter-annot-2.jpg" width="1300" height="663" alt="My annotation detail cards: a landmark card for the main region, link cards listing each link's accessible name and destination, button cards for the controls that expand and collapse directions, and an image card with the floor map's full text alternative.">
-              <figcaption><strong>Accessible names, semantic roles and landmarks</strong>Detail specifications for developers</figcaption>
+            <figure class="cc-shot cc-pins ">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-2.jpg" width="1300" height="663" alt="My annotation detail cards: a landmark card for the main region, link cards listing each link’s accessible name and destination, button cards for the controls that expand and collapse directions, and an image card with the floor map’s full text alternative."><span class="cc-pin" data-pin="1" style="left:18.5%;top:3.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:18.5%;top:16.3%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:48.3%;top:21.6%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:68%;top:8.3%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:19.2%;top:82.2%" aria-hidden="true">5</span><span class="cc-pin" data-pin="6" style="left:33%;top:56.9%" aria-hidden="true">6</span></div>
+              <figcaption><strong>Accessible names, semantic roles and landmarks</strong>Detail specifications for developers <a class="cc-fullsize" href="img/carter-annot-2.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Accessible names, semantic roles and landmarks"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Landmark</strong> The main region is defined as a landmark, so it can be reached directly.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Link cards</strong> Each link gets its accessible name and destination.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Link markers</strong> Numbered markers on the page tie each link to its card.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Button cards</strong> The directions toggles are buttons that expand and collapse, each with a clear name.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Image text</strong> The floor map’s card gives developers the full text alternative to use.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="6"><span class="cc-pinkey__n" aria-hidden="true">6</span><span><strong>Focus order</strong> Tab markers show where keyboard focus goes next.</span></button></li></ol>
             </figure>
           </div>
           <div class="cc-deliv"><p class="cc-deliv__label">See the annotations in more depth</p><ul><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
@@ -2105,22 +2133,28 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
         <p>For the museum, we developed a more integrated approach to communicating existing accessibility resources, with the potential to reduce recurring inquiries and support greater visitor independence.</p>
         <p>Our accessibility annotations extend the design into the implementation stage, providing developers with documented accessibility requirements for both redesigned pages.</p>
         <div class="cc-final" aria-label="Final designs">
-          <figure class="cc-shot cc-final__wide">
-            <img loading="lazy" decoding="async" src="img/carter-sc-map1.jpg" width="1191" height="1228" alt="Final interactive sensory map on desktop: First Floor and Second Floor tabs, the first-floor plan with numbered markers for each access need, and the list of five access needs: Quiet Zones, Spaces that Echo, Low Lighting Available, Gallery Seating and Touchable/Interactive Art, with gallery information and a legend below.">
-            <figcaption><strong>Interactive sensory map</strong>Accessibility page, desktop</figcaption>
-          </figure>
-          <figure class="cc-shot cc-final__wide">
-            <img loading="lazy" decoding="async" src="img/carter-sc-pyv.jpg" width="1440" height="1570" alt="Final Plan Your Visit page on desktop: Plan your museum experience, with First Floor, Second Floor and Mezzanine buttons, the first-floor map and a numbered list of what visitors should know about each space.">
-            <figcaption><strong>Plan Your Visit</strong>Floor-by-floor guide, desktop</figcaption>
-          </figure>
-          <figure class="cc-shot cc-final__phone">
-            <img loading="lazy" decoding="async" src="img/carter-sc-mmap.jpg" width="394" height="1281" alt="Final sensory map on mobile: floor tabs, the access needs list folded into a dropdown, gallery information and the first-floor plan with markers.">
-            <figcaption><strong>Sensory map</strong>Mobile</figcaption>
-          </figure>
-          <figure class="cc-shot cc-final__phone">
-            <img loading="lazy" decoding="async" src="img/carter-sc-mpyv1.jpg" width="390" height="1800" alt="Final Plan Your Visit page on mobile: floor buttons, the First Floor heading, the first-floor map and the first places visitors should know about.">
-            <figcaption><strong>Plan Your Visit</strong>Mobile</figcaption>
-          </figure>
+          <figure class="cc-shot cc-pins cc-final__wide">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-sc-map1.jpg" width="1191" height="1228" alt="Final interactive sensory map on desktop: First Floor and Second Floor tabs, the first-floor plan with numbered markers for each access need, the list of five access needs, gallery information and a legend."><span class="cc-pin" data-pin="1" style="left:35.5%;top:10.7%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:34.5%;top:42.3%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:97%;top:21.8%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:83%;top:70%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:73%;top:77.1%" aria-hidden="true">5</span></div>
+              <figcaption><strong>Interactive sensory map</strong>Accessibility page, desktop <a class="cc-fullsize" href="img/carter-sc-map1.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Interactive sensory map"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Floor tabs</strong> Choose a floor to see where each access need is on it.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Numbered markers</strong> Each marker shows where an access need is, numbered to match the list.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Access needs</strong> Select any of the five needs to show only those spaces on the map.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Gallery information</strong> Temperature and large-print booklets, for every gallery.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Legend</strong> Icons for facilities such as elevators, restrooms and the information desk.</span></button></li></ol>
+            </figure>
+          <figure class="cc-shot cc-pins cc-final__wide">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-sc-pyv.jpg" width="1440" height="1570" alt="Final Plan Your Visit page on desktop: Plan your museum experience, with First Floor, Second Floor and Mezzanine buttons, the first-floor map and a numbered list of what visitors should know about each space."><span class="cc-pin" data-pin="1" style="left:34.2%;top:15.9%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:31.5%;top:22.6%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:52.5%;top:33%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:93%;top:30%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:73%;top:38.3%" aria-hidden="true">5</span></div>
+              <figcaption><strong>Plan Your Visit</strong>Floor-by-floor guide, desktop <a class="cc-fullsize" href="img/carter-sc-pyv.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Plan Your Visit"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Floor buttons</strong> One page per floor: First, Second and Mezzanine.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Floor header</strong> Names the floor and its collection, so visitors know where they are.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Official map</strong> The museum’s own floor plan, with numbered places.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>What visitors should know</strong> Arrival notes and every space on the floor, numbered to match the map.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Map link</strong> “Shown on the museum map” ties each note back to the plan.</span></button></li></ol>
+            </figure>
+          <div class="cc-final__phones">
+            <figure class="cc-shot cc-pins cc-final__phone">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-sc-mmap.jpg" width="394" height="1281" alt="Final sensory map on mobile: floor tabs, the access needs list folded into a dropdown, gallery information, the first-floor plan with markers and the legend."><span class="cc-pin" data-pin="1" style="left:42%;top:10%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:76%;top:16.2%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:39%;top:40%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:30%;top:76.5%" aria-hidden="true">4</span></div>
+              <figcaption><strong>Sensory map</strong>Mobile <a class="cc-fullsize" href="img/carter-sc-mmap.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Sensory map"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Floor tabs</strong> The same two floors, sized for a thumb.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Access needs menu</strong> The needs list folds into a menu to save space.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Markers</strong> The same numbered markers as on desktop.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Legend</strong> Facility icons stack below the map.</span></button></li></ol>
+            </figure>
+            <figure class="cc-shot cc-pins cc-final__phone">
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-sc-mpyv1.jpg" width="390" height="1800" alt="Final Plan Your Visit page on mobile: floor buttons, the First Floor heading, the first-floor map and the numbered list of places visitors should know about."><span class="cc-pin" data-pin="1" style="left:33%;top:12.9%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:64%;top:19.1%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:92%;top:27.8%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:77%;top:52.3%" aria-hidden="true">4</span></div>
+              <figcaption><strong>Plan Your Visit</strong>Mobile <a class="cc-fullsize" href="img/carter-sc-mpyv1.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
+              <ol class="cc-pinkey" aria-label="Key for Plan Your Visit"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Floor buttons</strong> First, Second and Mezzanine side by side.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Floor header</strong> The floor name and collection.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Map</strong> The official floor plan, full width.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Numbered places</strong> The list follows the map, in the same order.</span></button></li></ol>
+            </figure>
+          </div>
         </div>
         <div class="cc-deliv"><p class="cc-deliv__label">Explore the project in more depth</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG accessibility audit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
       </section>
@@ -2511,6 +2545,28 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
     });
   }
   if (document.readyState === 'complete') initLotties(); else window.addEventListener('load', initLotties);
+
+  // numbered markers: hovering or selecting a key item highlights its marker on the image
+  document.querySelectorAll('.cc-pins').forEach(fig => {
+    const pins = fig.querySelectorAll('.cc-pin'), btns = fig.querySelectorAll('.cc-pinkey__btn');
+    let held = null;
+    const show = n => {
+      pins.forEach(p => p.classList.toggle('is-hot', p.dataset.pin === n));
+      btns.forEach(b => b.classList.toggle('is-hot', b.dataset.pin === n));
+    };
+    btns.forEach(b => {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('mouseenter', () => show(b.dataset.pin));
+      b.addEventListener('mouseleave', () => show(held));
+      b.addEventListener('focus', () => show(b.dataset.pin));
+      b.addEventListener('blur', () => show(held));
+      b.addEventListener('click', () => {
+        held = held === b.dataset.pin ? null : b.dataset.pin;
+        btns.forEach(x => x.setAttribute('aria-pressed', String(x.dataset.pin === held)));
+        show(held || b.dataset.pin);
+      });
+    });
+  });
 
   // In-page section links on the Carter case study (they scroll instead of changing the page)
   document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', e => {
