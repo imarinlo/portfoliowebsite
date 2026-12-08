@@ -1390,6 +1390,9 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
 .co-final .co-screens { margin: 24px 0 28px; }
 @media (max-width: 720px) { .co-final { padding: 22px 16px 4px; margin-left: -4px; margin-right: -4px; border-radius: 16px; } }
 
+.co .co-reel { padding-top: 40px; padding-bottom: 8px; }
+@media (max-width: 720px) { .co .co-reel { padding-top: 28px; } }
+
 </style>
 </head>
 <body>
@@ -2526,6 +2529,14 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
         <p class="cc-lead">Ordering groceries online often means searching for each product individually, comparing options, selecting quantities and navigating multiple screens. For a household shopping for the entire week, this process can quickly become repetitive.</p>
         <p>I explored how conversational design could simplify grocery ordering while preserving the flexibility, transparency and control of a traditional shopping interface.</p>
       </section>
+
+      <div class="cc-full cc-reel co-reel">
+        <div class="cc-in">
+          <figure class="cc-reel__fig">
+            <video class="cc-reel__video" src="img/cosy-video.mp4" poster="img/cosy-video-poster.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Cosy, a conversational shopping assistant: narrated walkthrough video"></video>
+          </figure>
+        </div>
+      </div>
 
       <section class="cc-section" aria-labelledby="co-result">
         <h2 id="co-result">From a shopping list to a ready-to-go cart</h2>
