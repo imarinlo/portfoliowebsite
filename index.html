@@ -1149,6 +1149,17 @@ html:has(.cc:not([hidden])), .pf-page:has(.cc:not([hidden])) { background: var(-
   .cc-final__phones { grid-template-columns: repeat(2, minmax(0, 540px)); gap: 40px; }
 }
 
+/* ending: presentation + next steps */
+.cc-next { margin: 48px 0 8px; padding: 30px 32px 22px; background: var(--cc-white); border-left: 5px solid var(--cc-teal); max-width: 900px; }
+.cc-next h3:not(:first-child) { margin-top: 26px; }
+.cc-next ul { margin: 6px 0 0; padding-left: 20px; display: grid; gap: 10px; }
+.cc-next li strong { font-weight: 600; }
+@media (max-width: 700px) { .cc-next { padding: 22px 20px 16px; margin-top: 36px; } }
+.cc .cc-next ul { list-style: disc; padding-left: 22px; }
+.cc .cc-next li { display: list-item; }
+.cc .cc-next li::marker { color: var(--cc-teal); }
+.cc-white .cc-quote { background: var(--cc-cream); }
+
 /* ================= Cosy case study: reuses the case-study system, with its own warehouse look ================= */
 .co { --cc-blue: #005DAB; --cc-cream: #F2F4F7; --cc-white: #ffffff; --cc-teal: #C99B6B; --cc-mustard: #C99B6B; --cc-pink: #E31837;
   --cc-ink: #1B1F24; --cc-ink-2: #4B535D; --cc-line: #DCE1E7;
@@ -2041,7 +2052,6 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
           <p class="cc-subnav__label" aria-hidden="true">Go to:</p>
           <ul>
             <li><a href="#ac-result" data-jump>Result</a></li>
-            <li><a href="#ac-why" data-jump>Barriers</a></li>
             <li><a href="#ac-process" data-jump>Process</a></li>
             <li><a href="#ac-research" data-jump>Research</a></li>
             <li><a href="#ac-audit" data-jump>Audit</a></li>
@@ -2058,7 +2068,8 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
         <dl class="cc-facts">
           <div><dt>Role</dt><dd>UX Researcher &amp; Designer</dd></div>
           <div><dt>Community partner</dt><dd>Amon Carter Museum of American Art</dd></div>
-          <div><dt>Duration</dt><dd>One semester</dd></div>
+          <div><dt>Duration</dt><dd>15 weeks</dd></div>
+          <div><dt>Scope</dt><dd>Plan Your Visit and Accessibility pages of the Amon Carter Museum website</dd></div>
           <div><dt>Tools</dt><dd>Figma and browser accessibility testing tools</dd></div>
         </dl>
         <div class="cc-skills">
@@ -2082,14 +2093,32 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
         <p>When this information is difficult to find online, visitors may have to call the museum or depend on someone else to help them plan. Neither is an equally accessible alternative for everyone.</p>
         <p>In collaboration with the <a href="https://www.cartermuseum.org/" target="_blank" rel="noopener">Amon Carter Museum of American Art</a>, I investigated barriers to independent visit planning and worked with my team to develop a more accessible digital experience.</p>
       </section>
-      <section class="cc-section" aria-labelledby="ac-result">
-        <h2 id="ac-result">Designing for greater visitor independence</h2>
-        <div class="cc-summary__grid cc-summary__grid--solo">
-          <div class="cc-summary__text">
-            <p>We developed an interactive sensory map and redesigned the museum’s Plan Your Visit and Accessibility pages to help visitors locate accommodations, anticipate sensory conditions and familiarize themselves with the museum before arriving.</p>
-            <p>I worked across research, accessibility evaluation, concept development and design refinement. I also led and independently completed all accessibility annotations for both redesigned pages, translating our findings into technical implementation guidance for the museum’s developers.</p>
-            <p>Our proposed experience addresses the need for independently accessible pre-visit information, reducing the potential dependence on museum staff and allowing visitors to plan according to their individual needs.</p>
-          </div>
+      <section class="cc-section cc-full cc-white" aria-labelledby="ac-result">
+        <div class="cc-in">
+          <h2 id="ac-result">Designing for greater visitor independence</h2>
+          <p>During our initial meeting with the museum, we investigated its existing accessibility initiatives and the challenges staff encountered when communicating accommodations to visitors.</p>
+          <p>Despite ongoing accessibility testing and an alt text initiative, the museum continued to receive recurring questions about information already addressed on its website:</p>
+          <ul class="cc-quotes">
+            <li class="cc-quote">“Where should I tell my Uber to drop me off?”</li>
+            <li class="cc-quote">“Is there anything to touch if I’m blind and haven’t booked a tour?”</li>
+            <li class="cc-quote">“Are there quiet spaces?”</li>
+          </ul>
+          <p>These questions highlighted a gap between the information the museum provided and what visitors could independently find and use.</p>
+          <p>Requiring visitors to call introduces additional barriers for people who are Deaf or hard of hearing, have speech disabilities or experience difficulty communicating over the phone. It also makes access to essential information dependent on staff availability.</p>
+          <p class="cc-pull">I approached this as a problem of visitor independence. Accessibility information needs to be readily available because it can determine whether someone is able to visit, navigate and comfortably experience the museum.</p>
+          <p>We developed an interactive sensory map and redesigned the museum’s Plan Your Visit and Accessibility pages to help visitors locate accommodations, anticipate sensory conditions and familiarize themselves with the museum before arriving.</p>
+          <p>I worked across research, accessibility evaluation, concept development and design refinement. I also led and independently completed all accessibility annotations for both redesigned pages, translating our findings into technical implementation guidance for the museum’s developers.</p>
+          <figure class="cc-journey">
+            <figcaption class="cc-mini">The visit-planning journey</figcaption>
+            <div class="cc-lane cc-lane--without">
+              <p class="cc-lane__name">Without</p>
+              <ol><li>Search several pages</li><li>Can’t find the detail</li><li>Call the museum</li><li>Wait for staff</li><li class="cc-lane__end">Depend on someone else</li></ol>
+            </div>
+            <div class="cc-lane cc-lane--with">
+              <p class="cc-lane__name">With</p>
+              <ol><li>Open Plan Your Visit</li><li>Filter the sensory map</li><li class="cc-lane__end">Plan independently</li></ol>
+            </div>
+          </figure>
         </div>
       </section>
 
@@ -2149,39 +2178,10 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
         </div>
       </section>
 
-
-
-      <section class="cc-section cc-full cc-white" aria-labelledby="ac-why">
-        <div class="cc-in">
-          <h2 id="ac-why">Identifying the barriers to independent visit planning</h2>
-          <p>During our initial meeting with the museum, we investigated its existing accessibility initiatives and the challenges staff encountered when communicating accommodations to visitors.</p>
-          <p>Despite ongoing accessibility testing and an alt text initiative, the museum continued to receive recurring questions about information already addressed on its website:</p>
-          <ul class="cc-quotes">
-            <li class="cc-quote">“Where should I tell my Uber to drop me off?”</li>
-            <li class="cc-quote">“Is there anything to touch if I’m blind and haven’t booked a tour?”</li>
-            <li class="cc-quote">“Are there quiet spaces?”</li>
-          </ul>
-          <p>These questions highlighted a gap between the information the museum provided and what visitors could independently find and use.</p>
-          <p>Requiring visitors to call introduces additional barriers for people who are Deaf or hard of hearing, have speech disabilities or experience difficulty communicating over the phone. It also makes access to essential information dependent on staff availability.</p>
-          <p class="cc-pull">I approached this as a problem of visitor independence. Accessibility information needs to be readily available because it can determine whether someone is able to visit, navigate and comfortably experience the museum.</p>
-          <figure class="cc-journey">
-            <figcaption class="cc-mini">The visit-planning journey</figcaption>
-            <div class="cc-lane cc-lane--without">
-              <p class="cc-lane__name">Without</p>
-              <ol><li>Search several pages</li><li>Can’t find the detail</li><li>Call the museum</li><li>Wait for staff</li><li class="cc-lane__end">Depend on someone else</li></ol>
-            </div>
-            <div class="cc-lane cc-lane--with">
-              <p class="cc-lane__name">With</p>
-              <ol><li>Open Plan Your Visit</li><li>Filter the sensory map</li><li class="cc-lane__end">Plan independently</li></ol>
-            </div>
-          </figure>
-        </div>
-      </section>
-
       <section class="cc-section" aria-labelledby="ac-process">
         <h2 id="ac-process">My research and design process</h2>
         <p>I combined research into disabled visitors’ experiences with technical accessibility evaluation to understand both what information visitors needed and what prevented them from accessing it.</p>
-        <p>I worked collaboratively across the research and design process and took individual ownership of the accessibility annotation deliverable.</p>
+        <p>I collaborated across the research and design process and led the development of accessibility annotations. Our audit had turned up keyboard navigation and focus visibility issues, and I knew visual mockups alone wouldn’t tell developers how to build the pages accessibly. Leading the annotations meant those requirements would carry through to the build.</p>
         <ol class="cc-stages" aria-label="From accessibility investigation to implementation">
           <li><h3><a href="#ac-research" data-jump class="cc-stage__link">Investigate<span class="cc-vh">: go to this section</span></a></h3><p>Community partner discovery and lived-experience research</p><p class="cc-out">Established visitor needs</p></li>
           <li><h3><a href="#ac-audit" data-jump class="cc-stage__link">Evaluate<span class="cc-vh">: go to this section</span></a></h3><p>WCAG audit and existing website analysis</p><p class="cc-out">Identified technical and informational barriers</p></li>
@@ -2199,9 +2199,9 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
         <p>I examined published accounts of disabled visitors’ museum experiences to understand how they prepare for unfamiliar environments and what influences their decision to visit.</p>
         <p>Through our lived-experience desk research, we identified three recurring challenges:</p>
         <ol class="cc-findings">
-          <li class="cc-finding"><h3>Scattered information</h3><p>Visitors often need to search multiple pages to locate specific accommodations.</p><p class="cc-implies"><span>Design response</span>Integrate information into the pre-visit experience.</p></li>
-          <li class="cc-finding"><h3>Generalized accessibility information</h3><p>Broad descriptions of accessibility do not necessarily address individual physical, sensory or cognitive needs.</p><p class="cc-implies"><span>Design response</span>Introduce individual accessibility filters.</p></li>
-          <li class="cc-finding"><h3>Uncertainty about unfamiliar spaces</h3><p>Visitors need information about noise, lighting, seating and physical layout to prepare for their surroundings.</p><p class="cc-implies"><span>Design response</span>Connect sensory information to a floor plan.</p></li>
+          <li class="cc-finding"><h3>Scattered information</h3><p>Visitors often need to search multiple pages to locate specific accommodations.</p><p class="cc-implies"><span>Design ideas</span>Integrate information into the pre-visit experience.</p></li>
+          <li class="cc-finding"><h3>Generalized accessibility information</h3><p>Broad descriptions of accessibility do not necessarily address individual physical, sensory or cognitive needs.</p><p class="cc-implies"><span>Design ideas</span>Introduce individual accessibility filters.</p></li>
+          <li class="cc-finding"><h3>Uncertainty about unfamiliar spaces</h3><p>Visitors need information about noise, lighting, seating and physical layout to prepare for their surroundings.</p><p class="cc-implies"><span>Design ideas</span>Connect sensory information to a floor plan.</p></li>
         </ol>
         <p>I used these findings to inform our evaluation of the Carter’s website, looking beyond whether accessibility information existed to examine how easily visitors could locate, interpret and use it.</p>
         <div class="cc-deliv"><p class="cc-deliv__label">Read the full desk research</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li></ul></div>
@@ -2405,12 +2405,12 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
           <p>By translating our accessibility findings into implementation guidance, I established a technical foundation for the redesigned experience and addressed requirements that would otherwise be difficult to communicate through a visual prototype.</p>
           <div class="cc-annot-shots">
             <figure class="cc-shot cc-pins ">
-              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-1.jpg" width="1100" height="955" alt="My annotations on the Plan Your Visit floor guide: each heading marked with its level (h2 and h3), descriptions marked as paragraphs, the floor buttons marked as buttons 10 to 12, and their keyboard tab stops numbered 28 to 30."><span class="cc-pin" data-pin="1" style="left:25.5%;top:2.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:26.8%;top:12%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:26.8%;top:18%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:66.5%;top:34.1%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:77.6%;top:36.6%" aria-hidden="true">5</span></div>
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-1.jpg" width="2200" height="1909" alt="My annotations on the Plan Your Visit floor guide: each heading marked with its level (h2 and h3), descriptions marked as paragraphs, the floor buttons marked as buttons 10 to 12, and their keyboard tab stops numbered 28 to 30."><span class="cc-pin" data-pin="1" style="left:25.5%;top:2.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:26.8%;top:12%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:26.8%;top:18%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:66.5%;top:34.1%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:77.6%;top:36.6%" aria-hidden="true">5</span></div>
               <figcaption><strong>Heading hierarchy and keyboard focus order</strong>Plan Your Visit floor guide <a class="cc-fullsize" href="img/carter-annot-1.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
               <ol class="cc-pinkey" aria-label="Key for Heading hierarchy and keyboard focus order"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Heading level</strong> The page title is marked h2, so screen reader users can find it by heading.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Tab stops</strong> Numbered stops (#28 to #30) set the order keyboard users reach the floor buttons.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Buttons</strong> Each floor control is specified as a real button, numbered to match its detail card.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Card headings</strong> Each place in the list gets its own h3, so it can be reached by heading.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Paragraphs</strong> Descriptions are marked as paragraphs to keep the reading order clear.</span></button></li></ol>
             </figure>
             <figure class="cc-shot cc-pins ">
-              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-2.jpg" width="1300" height="663" alt="My annotation detail cards: a landmark card for the main region, link cards listing each link’s accessible name and destination, button cards for the controls that expand and collapse directions, and an image card with the floor map’s full text alternative."><span class="cc-pin" data-pin="1" style="left:18.5%;top:3.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:18.5%;top:16.3%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:48.3%;top:21.6%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:68%;top:8.3%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:19.2%;top:82.2%" aria-hidden="true">5</span><span class="cc-pin" data-pin="6" style="left:33%;top:56.9%" aria-hidden="true">6</span></div>
+              <div class="cc-pinwrap"><img loading="lazy" decoding="async" src="img/carter-annot-2.jpg" width="2600" height="1326" alt="My annotation detail cards: a landmark card for the main region, link cards listing each link’s accessible name and destination, button cards for the controls that expand and collapse directions, and an image card with the floor map’s full text alternative."><span class="cc-pin" data-pin="1" style="left:18.5%;top:3.2%" aria-hidden="true">1</span><span class="cc-pin" data-pin="2" style="left:18.5%;top:16.3%" aria-hidden="true">2</span><span class="cc-pin" data-pin="3" style="left:48.3%;top:21.6%" aria-hidden="true">3</span><span class="cc-pin" data-pin="4" style="left:68%;top:8.3%" aria-hidden="true">4</span><span class="cc-pin" data-pin="5" style="left:19.2%;top:82.2%" aria-hidden="true">5</span><span class="cc-pin" data-pin="6" style="left:33%;top:56.9%" aria-hidden="true">6</span></div>
               <figcaption><strong>Accessible names, semantic roles and landmarks</strong>Detail specifications for developers <a class="cc-fullsize" href="img/carter-annot-2.jpg" target="_blank" rel="noopener">Open full size<span class="cc-vh"> (opens in a new tab)</span></a></figcaption>
               <ol class="cc-pinkey" aria-label="Key for Accessible names, semantic roles and landmarks"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Landmark</strong> The main region is defined as a landmark, so it can be reached directly.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Link cards</strong> Each link gets its accessible name and destination.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Link markers</strong> Numbered markers on the page tie each link to its card.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Button cards</strong> The directions toggles are buttons that expand and collapse, each with a clear name.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="5"><span class="cc-pinkey__n" aria-hidden="true">5</span><span><strong>Image text</strong> The floor map’s card gives developers the full text alternative to use.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="6"><span class="cc-pinkey__n" aria-hidden="true">6</span><span><strong>Focus order</strong> Tab markers show where keyboard focus goes next.</span></button></li></ol>
             </figure>
@@ -2447,6 +2447,17 @@ html:has(.co:not([hidden])), html:has(.co:not([hidden])) body { background: var(
               <ol class="cc-pinkey" aria-label="Key for Plan Your Visit"><li><button type="button" class="cc-pinkey__btn" data-pin="1"><span class="cc-pinkey__n" aria-hidden="true">1</span><span><strong>Floor buttons</strong> First, Second and Mezzanine side by side.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="2"><span class="cc-pinkey__n" aria-hidden="true">2</span><span><strong>Floor header</strong> The floor name and collection.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="3"><span class="cc-pinkey__n" aria-hidden="true">3</span><span><strong>Map</strong> The official floor plan, full width.</span></button></li><li><button type="button" class="cc-pinkey__btn" data-pin="4"><span class="cc-pinkey__n" aria-hidden="true">4</span><span><strong>Numbered places</strong> The list follows the map, in the same order.</span></button></li></ol>
             </figure>
           </div>
+        </div>
+        <div class="cc-next">
+          <h3>Sharing the work with the Amon Carter</h3>
+          <p>We presented our findings and proposed designs to the Amon Carter team and shared our research, audit and accessibility annotations with them.</p>
+          <h3>Next steps</h3>
+          <p>Much of the discussion after our presentation was about keeping the map accurate. Galleries rotate and seating moves, so the map is only useful if it changes with the museum. Next, I would explore:</p>
+          <ul>
+            <li><strong>Keeping the map current with museum staff.</strong> A simple way for staff to update the map when galleries or seating change, and a clear owner for those updates.</li>
+            <li><strong>Real photos of the spaces.</strong> Entrances, seating and quiet areas shown as they are, so visitors know what to expect before they arrive.</li>
+            <li><strong>A note about last-minute changes.</strong> A short disclaimer on the map that things like benches can move, so visitors aren’t caught off guard on the day.</li>
+          </ul>
         </div>
         <div class="cc-deliv"><p class="cc-deliv__label">Explore the project in more depth</p><ul><li><a href="docs/carter-desk-research.pdf" target="_blank" rel="noopener">Desk research and synthesis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-wcag-audit.pdf" target="_blank" rel="noopener">WCAG accessibility audit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="docs/carter-audit-analysis.pdf" target="_blank" rel="noopener">Audit analysis<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">PDF</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=43-15" target="_blank" rel="noopener">Accessibility annotations: Plan Your Visit<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum?node-id=259-3227" target="_blank" rel="noopener">Accessibility annotations: First Floor map<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li><li><a href="https://www.figma.com/design/0XxKHmzmtjvPbU8GdE1P59/Carter-Museum" target="_blank" rel="noopener">Full Figma file<span class="cc-vh"> (opens in a new tab)</span></a> <span class="cc-deliv__type">Figma</span></li></ul></div>
       </section>
