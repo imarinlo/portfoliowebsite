@@ -2278,6 +2278,7 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
 }
 .hu .hu-contrib { max-width: 760px; margin-top: 28px; }
 .hu .hu-contrib p + p { margin-top: 14px; }
+@media (max-width: 720px) { .hu .hu-keep--text p { max-width: 760px; }
 
 </style>
 </head>
@@ -2646,7 +2647,6 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
             <li><a href="#hu-recs" data-jump>Recommendations</a></li>
             <li><a href="#hu-present" data-jump>Presentation</a></li>
             <li><a href="#hu-impact" data-jump>Impact</a></li>
-            <li><a href="#hu-next" data-jump>Next round</a></li>
             <li><a href="#hu-learned" data-jump>What I learned</a></li>
           </ul>
         </div>
@@ -2830,6 +2830,8 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
         <h2 id="hu-testing">Designing Two Complementary Rounds of Usability Testing</h2>
         <p>We conducted 12 moderated remote usability testing sessions over Zoom. We encouraged participants to think aloud while navigating the website on their own devices, allowing us to observe their decisions, expectations and difficulties in real time.</p>
         <p>We documented task performance, navigation patterns, verbal feedback and instances where participants required moderator assistance.</p>
+        <p>We ran the testing in two rounds. After the first round, The Huntington reviewed our preliminary findings, and we developed the second round based on their feedback.</p>
+        <p>Round One focused on purposeful search: could visitors find a specific object (the Gutenberg Bible), understand its significance and learn whether they could see it in person? Round Two focused on open-ended exploration: how did visitors browse without a set goal, search for landscape paintings, plants and botanical illustrations, use filters and discover Collection Connections themes?</p>
         <div class="hu-rounds">
           <div class="hu-round" id="hu-round1">
             <p class="hu-round__n">Stage 3 · Round One · 8 participants</p>
@@ -2864,9 +2866,6 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
         <p>Across both rounds, we analyzed task performance, participant feedback and observed navigation behaviors to identify recurring usability barriers.</p>
         <p>Although participants appreciated the breadth and quality of The Huntington's collections, difficulties with navigation, search and information organization frequently interrupted their exploration.</p>
         <figure class="hu-pull"><blockquote class="cc-quote">“The information this site holds is incredible, the problem is how it is all organized.”</blockquote><figcaption>Participant 4</figcaption></figure>
-
-        <ol class="hu-journey" aria-label="The visitor journey: seven problems, in order"><li><span class="hu-journey__n">01</span><strong>Find the collections</strong><span>Hard to know where to start</span></li><li><span class="hu-journey__n">02</span><strong>Filter results</strong><span>Labels don't match how people think</span></li><li><span class="hu-journey__n">03</span><strong>Navigate</strong><span>Going back loses your place</span></li><li><span class="hu-journey__n">04</span><strong>Find the artwork</strong><span>Results all look alike</span></li><li><span class="hu-journey__n">05</span><strong>Understand it</strong><span>Records are written for experts</span></li><li><span class="hu-journey__n">06</span><strong>See it in person</strong><span>On-view status is hidden</span></li><li><span class="hu-journey__n">07</span><strong>Explore</strong><span>Browsing is cut off from search</span></li></ol>
-        <p class="hu-cap">The visitor journey: seven problems, in order. From our client presentation.</p>
         <ol class="hu-finds">
           <li class="hu-find">
             <div class="hu-find__text">
@@ -2925,19 +2924,7 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
           </li>
           <li class="hu-find">
             <div class="hu-find__text">
-              <p class="hu-find__n">Finding 5</p>              <h3>Accessibility barriers complicated navigation</h3>
-              <div class="hu-find__stat hu-find__stat--word"><strong>Screen reader</strong><span>too many headings, no announcement when results load</span></div>
-              <p>Through testing with a participant using a screen reader, we identified difficulties associated with excessive headings and insufficient announcements when search results loaded.</p>
-              <details class="hu-more-text"><summary>Read more</summary>
-                  <p>Although the participant could interact with the website using a keyboard and screen reader, the organization of information made navigating and completing tasks more demanding.</p>
-                  <p>These observations reinforced the importance of considering information hierarchy from both visual and nonvisual perspectives.</p>
-              </details>
-            </div>
-            <div class="hu-find__fig hu-find__fig--none" aria-hidden="true"><span>⌨︎</span><p>Keyboard and screen reader</p></div>
-          </li>
-          <li class="hu-find">
-            <div class="hu-find__text">
-              <p class="hu-find__n">Finding 6</p>              <h3>Existing resources were not effectively connected</h3>
+              <p class="hu-find__n">Finding 5</p>              <h3>Existing resources were not effectively connected</h3>
               <div class="hu-find__stat hu-find__stat--good"><strong>4 of 4</strong><span>discovered something that interested them while browsing</span></div>
               <p>All four second-round participants successfully discovered something that interested them during open-ended browsing.</p>
               <details class="hu-more-text"><summary>Read more</summary>
@@ -2949,7 +2936,7 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
             <figure class="hu-find__fig"><div class="cc-browser"><div class="cc-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>huntington.org/collections</span></div><div class="cc-browser__screen"><img src="img/hu-f6.jpg" width="1120" height="619" alt="Collection Connections themes on the collections landing page, including Pests, Food and Drink and Tea" loading="lazy"></div></div></figure>
           </li>
         </ol>
-        <div class="hu-keep"><h3 class="hu-h3">Features to keep in the redesign</h3><p class="hu-cap">Number of participants who responded positively to each</p><ul><li><strong>5</strong><span>Found the collections quickly</span></li><li><strong>4</strong><span>Attractive, calm visual design</span></li><li><strong>4</strong><span>Filters helped narrow results</span></li><li><strong>4</strong><span>Collection Connections for open-ended browsing</span></li><li><strong>3</strong><span>“Where will I find it?” garden map</span></li><li><strong>2</strong><span>“Results with images” filter</span></li></ul></div>
+        <div class="hu-keep hu-keep--text"><h3 class="hu-h3">Features to keep in the redesign</h3><p>Participants also responded positively to several existing features worth keeping in the redesign: quick access to the collections, the attractive and calm visual design, filters that helped narrow results, Collection Connections for open-ended browsing, the “Where will I find it?” garden map and the “Results with images” filter.</p></div>
         <p class="hu-more"><a href="https://docs.google.com/spreadsheets/d/1Flm1s9BxAyof2oNloh4TEN_Hg5aDE431uDFUo7goBdw/edit?gid=101#gid=101" target="_blank" rel="noopener">Explore our complete usability findings and participant observations<span class="cc-vh"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
       </section>
 
@@ -2966,7 +2953,6 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
             <li><h3>Frequency</h3><p>How many participants encountered the issue.</p></li>
           </ul>
           <p>We assigned impact and importance ratings on a scale of one to three and adjusted the combined score according to the number of participants affected.</p>
-          <p class="hu-formula"><span class="hu-formula__label">Issue importance score</span> = Impact × Importance × (1 + (Number of participants affected − 1) / 5)</p>
           <p>Our analysis identified physical availability and on-view status as the highest-priority issue, with an importance score of 25.2 and ten participants affected.</p>
           <p>Other significant issues included difficulty locating the collections portal, missing ownership history, poor search relevance, unclear navigation and insufficient research information.</p>
           <p>We also analyzed task completion, distinguishing between independently completed tasks, partially completed or assisted tasks, unsuccessful attempts and tasks participants did not reach.</p>
@@ -3152,6 +3138,7 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
           <li><h3>Interconnectivity</h3><p>Strengthen connections between digital collections, curated resources and physical museum experiences.</p></li>
         </ul>
         <p>Following our presentation, we facilitated a Q&amp;A discussion to gather stakeholder feedback, address implementation considerations and explore opportunities for future research.</p>
+        <p class="hu-more"><a href="https://canva.link/adc77ty0r1avm2s" target="_blank" rel="noopener">View our final client presentation<span class="cc-vh"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></p>
       </section>
 
       <section class="cc-section cc-full cc-white" aria-labelledby="hu-impact">
@@ -3196,22 +3183,6 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
         <p>Beyond the immediate deliverables, we established a research baseline and a foundation for potential continued collaboration.</p>
       </section>
 
-      <section class="cc-section" aria-labelledby="hu-next">
-        <h2 id="hu-next">Planning the Next Round of Research</h2>
-        <p>During our Q&amp;A, the client asked how we would approach a third round of usability testing.</p>
-        <p>We recommended implementing the proposed interface improvements before conducting additional testing, allowing The Huntington to evaluate changes in participant behavior against the baseline established through our first two rounds.</p>
-        <p>We identified several potential measures of success, including independent task completion, search efficiency, comprehension of object information, navigation depth, engagement with Collection Connections and motivation to continue exploring.</p>
-        <ul class="hu-measures" aria-label="Potential measures of success">
-          <li>Independent task completion</li><li>Search efficiency</li><li>Comprehension of object information</li><li>Navigation depth</li><li>Engagement with Collection Connections</li><li>Motivation to continue exploring</li>
-        </ul>
-        <details class="hu-more-text"><summary>Read more</summary>
-          <p>Rather than exclusively measuring whether participants could complete individual tasks, we proposed investigating whether the improvements encouraged deeper, more independent exploration.</p>
-          <p>We also identified opportunities to investigate the discoverability of existing features, including the IIIF image viewer, and evaluate how effectively the collections portal supports planning an in-person visit.</p>
-          <p>Additionally, we recommended expanding testing with assistive technology users to better understand whether improvements to information hierarchy and navigation support a wider range of interaction needs.</p>
-          <p>This approach would allow The Huntington to assess both the functional usability of the proposed improvements and their broader contribution to visitor engagement.</p>
-        </details>
-      </section>
-
       <section class="cc-section cc-full cc-blue hu-dark" aria-labelledby="hu-learned">
         <div class="cc-in">
           <h2 id="hu-learned">What I Learned</h2>
@@ -3253,7 +3224,7 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
           <div><dt>Original Website</dt><dd><a href="https://www.huntington.org/collections" target="_blank" rel="noopener">The Huntington Discover Our Collections<span class="cc-vh"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></dd></div>
           <div><dt>Research and Data Analysis</dt><dd><a href="https://docs.google.com/spreadsheets/d/1Flm1s9BxAyof2oNloh4TEN_Hg5aDE431uDFUo7goBdw/edit?gid=101#gid=101" target="_blank" rel="noopener">Complete Usability Analysis Spreadsheet<span class="cc-vh"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></dd></div>
           <div><dt>Final Usability Report</dt><dd>The Huntington Discover Our Collections: Moderated Remote Usability Testing Report</dd></div>
-          <div><dt>Final Client Presentation</dt><dd>The Huntington Usability Findings and Design Recommendations</dd></div>
+          <div><dt>Final Client Presentation</dt><dd><a href="https://canva.link/adc77ty0r1avm2s" target="_blank" rel="noopener">The Huntington Usability Findings and Design Recommendations<span class="cc-vh"> (opens in a new tab)</span> <span aria-hidden="true">↗</span></a></dd></div>
         </dl>
       </section>
 
