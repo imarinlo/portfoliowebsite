@@ -2279,7 +2279,9 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
 .hu .hu-contrib { max-width: 760px; margin-top: 28px; }
 .hu .hu-contrib p + p { margin-top: 14px; }
 @media (max-width: 720px) { .hu .hu-keep--text p { max-width: 760px; }
-.hu .hu-hero__video .cc-reel__video { aspect-ratio: 16 / 9; object-fit: contain; background: #f4f7e6; box-shadow: 0 30px 60px rgba(4, 22, 32, .45); }
+.hu .hu-video { margin: 56px 0 0; }
+.hu .hu-video .cc-reel__video { aspect-ratio: 16 / 9; object-fit: contain; background: #f4f7e6; box-shadow: 0 24px 50px rgba(18, 40, 52, .18); }
+@media (max-width: 700px) { .hu .hu-video { margin-top: 36px; } }
 
 </style>
 </head>
@@ -2623,8 +2625,14 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
             <h1 id="hu-title">The Huntington: Making Cultural Collections More Discoverable</h1>
             <p class="cc-hero__sub">A usability investigation into how general and scholarly audiences discover, navigate and interpret digital collections.</p>
           </div>
-          <figure class="cc-hero__img hu-hero__video">
-            <video class="cc-reel__video" src="img/hu-video.mp4" poster="img/hu-video-poster.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Discover Our Collections, a usability study for The Huntington: narrated walkthrough video"></video>
+          <figure class="cc-hero__img cc-hero__img--mock">
+            <div class="cc-mock">
+              <div class="cc-browser">
+                <div class="cc-browser__bar" aria-hidden="true"><i></i><i></i><i></i><span>huntington.org/collections</span></div>
+                <div class="cc-browser__screen"><img loading="lazy" decoding="async" src="img/hu-show1.jpg" width="1600" height="1092" alt="Our proposed Discover Our Collections page: a one-line description, a collections search covering the Library, Art Museum and Botanical Gardens, autocomplete suggestions for Gutenberg and example searches."></div>
+              </div>
+              <div class="cc-phone"><div class="cc-phone__screen"><img loading="lazy" decoding="async" src="img/hu-m1.jpg" width="780" height="2400" alt="The same collections landing page on a phone: the collections search with Gutenberg suggestions, example searches and Explore by theme below."></div></div>
+            </div>
           </figure>
         </div>
       </header>
@@ -2671,7 +2679,9 @@ html:has(.hu:not([hidden])), .pf-page:has(.hu:not([hidden])) { background: #f5f6
         <p>We partnered with The Huntington to investigate how its new collections portal could encourage public exploration while preserving its value as a scholarly resource.</p>
       </section>
 
-      <figure class="cc-full hu-photo"><img src="img/hu-hero.jpg" width="1600" height="979" alt="A Huntington Art Museum gallery with green damask walls, gilded portraits including The Blue Boy, marble busts and a few visitors walking through" loading="lazy"></figure>
+      <figure class="hu-video">
+        <video class="cc-reel__video" src="img/hu-video.mp4" poster="img/hu-video-poster.jpg" controls playsinline preload="none" width="1280" height="720" aria-label="Discover Our Collections, a usability study for The Huntington: narrated walkthrough video"></video>
+      </figure>
 
       <section class="cc-section cc-full cc-white" aria-labelledby="hu-overview">
         <div class="cc-in">
